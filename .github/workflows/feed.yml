@@ -1,0 +1,33 @@
+name: feed
+on:
+  schedule:
+    - cron: "30 3 * * *"   # 05:30 Athens in winter (03:30 UTC); GitHub may start it late
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["feed.py", ".github/workflows/feed.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: feed
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests certifi feedparser cryptography
+      - run: python feed.py
+      - name: Save feed and memory
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add feed.json state/seen.json
+          git diff --cached --quiet && exit 0
+          git commit -m "feed update $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
