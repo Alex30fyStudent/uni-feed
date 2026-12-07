@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T09:05+02:00",
+ "generated": "2026-12-07T06:44+02:00",
  "status": [
   {
    "source": "ΕΜΠ",
@@ -22,7 +22,7 @@
   {
    "source": "ΗΜΜΥ ΕΜΠ",
    "result": "OK",
-   "checked": 13,
+   "checked": 12,
    "new": 0
   },
   {
@@ -41,7 +41,7 @@
    "source": "ΕΚΠΑ",
    "result": "OK",
    "checked": 23,
-   "new": 4
+   "new": 0
   },
   {
    "source": "Πάντειο",
