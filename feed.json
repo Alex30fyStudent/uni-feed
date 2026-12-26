@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T12:55+02:00",
+ "generated": "2026-12-26T12:26+02:00",
  "status": [
   {
    "source": "ΕΜΠ",
@@ -10,14 +10,14 @@
   {
    "source": "Μεταλλειολόγων-Μεταλλουργών ΕΜΠ",
    "result": "OK",
-   "checked": 6,
+   "checked": 5,
    "new": 0
   },
   {
    "source": "Χημικών Μηχανικών ΕΜΠ",
    "result": "OK",
    "checked": 9,
-   "new": 1
+   "new": 0
   },
   {
    "source": "ΗΜΜΥ ΕΜΠ",
@@ -40,7 +40,7 @@
   {
    "source": "ΕΚΠΑ",
    "result": "OK",
-   "checked": 21,
+   "checked": 19,
    "new": 0
   },
   {
